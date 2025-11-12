@@ -112,9 +112,15 @@ public interface IOrcaApi {
     public Xml_patientlst2v2res getPatientlst3res(Xml_patientlst3v2req req) throws Exception;
 
     /**
-     * システム管理情報の取得.(診療科コード一覧/ドクター・職員コード一覧/医療機関基本情報/入金方法情報)
-     * （POST:/api01rv2/system01lstv2?class=01）
+     * システム管理情報の取得.（POST:/api01rv2/system01lstv2?class=01）
      * https://www.orca.med.or.jp/receipt/tec/api/systemkanri.html
+     * 01 : (システム管理に登録されている診療科コード)
+     * 02 : (システム管理に登録されているドクターコード)
+     * 03 : (システム管理に登録されているドクターコード以外の職員コード)
+     * 04 : (医療機関基本情報)
+     * 05 : (入金方法情報)
+     * 06 : (診療内容情報)
+     * 07 : (患者状態コメント情報)
      * @param req Xml_system01_managev2req
      * @return Xml_departmentv2re
      * @throws java.lang.Exception
@@ -128,6 +134,10 @@ public interface IOrcaApi {
     public Xml_system1001v2res getSystem1001res04(Xml_system01_managev2req req) throws Exception;
     
     public Xml_incomev2res getIncomev2res05(Xml_system01_managev2req req) throws Exception;
+    
+    public Xml_medicalinfv2res getMedicalinfv2res06(Xml_system01_managev2req req) throws Exception;
+    
+    public Xml_ptconditionv2res getPtconditionv2res07(Xml_system01_managev2req req) throws Exception;
 
     /**
      * 診療情報の返却.（POST:/api01rv2/medicalgetv2?class=01）

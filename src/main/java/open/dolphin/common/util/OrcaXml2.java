@@ -132,15 +132,13 @@ public class OrcaXml2 {
                     Field f = findField(obj.getClass(), lname);
                     if (f != null) {
                         // フィールドの型を取得しオブジェクトを読み込む
-                        Class fCls = f.getType();
-                        Object fObj = readObject(xmlReader, lname, fCls);
+                        Object fObj = readObject(xmlReader, lname, f.getType());
                         if (fObj != null) {
                             f.set(obj, fObj);
                         }
                     } else {
                         skipElement(xmlReader, lname);
                     }
-
                 } else if (xmlReader.isEndElement() && xmlReader.getLocalName().equals(ename)) {
                     break;
                 }
@@ -191,18 +189,6 @@ public class OrcaXml2 {
                     break;
                 }
             }
-        }
-
-        private Field findField(Class clazz, String fieldName) {
-            for (Class cls = clazz; cls != null; cls = cls.getSuperclass()) {
-                try {
-                    Field f = cls.getDeclaredField(fieldName);
-                    f.setAccessible(true);
-                    return f;
-                } catch (NoSuchFieldException ex) {
-                }
-            }
-            return null;
         }
 
         private Class getBeanClass(String eName) throws ReflectiveOperationException {
@@ -351,5 +337,16 @@ public class OrcaXml2 {
             xmlWriter.writeEndElement();
         }
     }
-
+    
+    private static Field findField(Class clazz, String fieldName) {
+        for (Class cls = clazz; cls != null; cls = cls.getSuperclass()) {
+            for (Field f : cls.getDeclaredFields()) {
+                if (f.getName().equals(fieldName)) {
+                    f.setAccessible(true);
+                    return f;
+                }
+            }
+        }
+        return null;
+    }
 }
